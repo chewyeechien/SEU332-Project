@@ -96,7 +96,7 @@ const SECTIONS = {
 const STEPS = [
  {id:"age_group",sec:"D",text:"Which age group are you in?",type:"choice",kind:"stack",opts:["18-20","21-23","24-26","27+"].map(v=>[v,v])},
  {id:"gender",sec:"D",text:"What is your gender? (optional)",type:"choice",kind:"stack",optional:true,opts:["Female","Male","Prefer not to say"].map(v=>[v,v])},
- {id:"field",sec:"D",text:"What is your field of study?",type:"choice",kind:"stack",opts:["Business / Economics","Engineering / IT","Science / Health","Arts / Social science","Other"].map(v=>[v,v])},
+ {id:"field",sec:"D",text:"What is your field of study?",type:"choice",kind:"stack",opts:["Pure & Applied Sciences","Engineering & Built Environment","Medical, Dental, Health & Pharmacy","Arts, Humanities & Social Sciences","Business & Management"].map(v=>[v,v])},
  {id:"P1",sec:"A",text:"How willing are you to take risks in general?",type:"choice",kind:"pills",opts:zeroTen,ends:["0 = not at all","10 = very willing"]},
  {id:"P2",sec:"A",text:"Which would you choose?",type:"choice",kind:"stack",opts:[["sure","A sure RM50"],["gamble","A 50% chance of RM120 (otherwise RM0)"]]},
  {id:"P3",sec:"A",text:"Would you accept a coin flip? Heads you win RM100, tails you lose RM60.",type:"choice",kind:"stack",opts:[["yes","Yes, I would flip"],["no","No, I would not"]]},
