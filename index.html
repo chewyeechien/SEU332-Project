@@ -55,6 +55,15 @@ h1{font-size:1.7rem;line-height:1.2;margin:0 0 10px}
 .center{text-align:center}
 .muted{color:var(--muted)}
 .tick{width:84px;height:84px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:42px;margin:6px auto 16px}
+.res-top{text-align:center;margin-bottom:16px}
+.res-emoji{font-size:54px;line-height:1}
+.res-type{font-size:1.5rem;font-weight:800;margin:6px 0}
+.rbar{margin:12px 0}
+.rbar .row{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem;margin-bottom:4px}
+.rbar .track{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.rbar .fill{height:100%;border-radius:99px;background:var(--accent);width:0;transition:width .8s ease}
+.rbar.top .fill{background:linear-gradient(90deg,var(--accent),#a78bfa)}
+.fine{font-size:.82rem;color:var(--muted);margin-top:16px}
 </style>
 </head>
 <body>
@@ -165,13 +174,42 @@ async function submit(){
   }
 }
 
+// ===== RISK-TYPE SCORING (uses only the Greed and Fear scales; same rule as Code.gs) =====
+const TYPES = ["Risk-averse","Risk-neutral","Risk-seeking","Loss-averse"];
+// prototype = [greed/5, fear/5]
+const PROTOTYPES = {
+  "Risk-averse":  [0.2,0.8],
+  "Risk-neutral": [0.5,0.5],
+  "Risk-seeking": [0.8,0.2],
+  "Loss-averse":  [0.8,0.8]
+};
+const POWER = 4;
+function riskProfile(a){
+  const x = [Number(a.greed)/5, Number(a.fear)/5];
+  const w = {}; let tot = 0;
+  TYPES.forEach(t=>{ const sim = 1 - PROTOTYPES[t].reduce((s,p,k)=>s+Math.abs(x[k]-p),0)/2; w[t]=Math.pow(sim,POWER); tot+=w[t]; });
+  const pct = {}; TYPES.forEach(t=> pct[t]=100*w[t]/tot);
+  const top = TYPES.reduce((b,t)=> pct[t]>pct[b]?t:b, TYPES[0]);
+  return {top,pct};
+}
+const INFO = {
+  "Risk-averse":{e:"🛡️",d:"You prefer certainty and tend to avoid risk. In a group game you may keep more of your tokens for yourself."},
+  "Risk-neutral":{e:"⚖️",d:"You tend to weigh gains and fears in a balanced way. In a group game you often follow what the rest of the group does."},
+  "Risk-seeking":{e:"🎲",d:"You are drawn to possible gains and are not much held back by fear of loss. In a group game you may put in a lot."},
+  "Loss-averse":{e:"🧲",d:"You want to gain, but losses weigh heavily on you. In a group game a bad result may make you pull back."}
+};
 function showDone(){
-  app.innerHTML = `<div class="card center">
-    <div class="tick">✓</div>
-    <h1>Thank you!</h1>
-    <p class="lead">Your answers have been recorded. You can now close this page.</p>
+  const {top,pct} = riskProfile(ans);
+  const order = [...TYPES].sort((a,b)=>pct[b]-pct[a]);
+  app.innerHTML = `<div class="card">
+    <div class="res-top"><div class="res-emoji">${INFO[top].e}</div><div class="muted">Your answers were recorded. Thank you! Your closest match:</div>
+    <div class="res-type">${top}</div></div>
+    <p class="lead">${INFO[top].d}</p>
+    ${order.map((t,k)=>`<div class="rbar${k===0?" top":""}"><div class="row"><span>${t}</span><span>${Math.round(pct[t])}%</span></div><div class="track"><div class="fill" data-w="${pct[t].toFixed(1)}"></div></div></div>`).join("")}
+    <p class="fine">This is a fun summary based on your Greed and Fear scores, not a psychological test or diagnosis. The percentages show how closely your answers resemble each pattern.</p>
   </div>`;
   window.scrollTo(0,0);
+  setTimeout(()=>document.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"),60);
 }
 
 intro();
