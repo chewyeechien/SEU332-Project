@@ -93,8 +93,8 @@ const STEPS = [
  {id:"income",sec:"D",text:"What is your monthly income range?",type:"choice",kind:"stack",opts:["No income","Below RM1700","At least RM1700"].map(v=>[v,v])},
  {id:"greed",sec:"D",text:"Greed scale: how strongly do you want to gain as much as possible for yourself?",type:"choice",kind:"pills",opts:zeroFive,ends:["0 = not at all","5 = extremely"]},
  {id:"fear",sec:"D",text:"Fear scale: how strongly do you fear losing or ending up worse off?",type:"choice",kind:"pills",opts:zeroFive,ends:["0 = not at all","5 = extremely"]},
- {id:"G0",sec:"B",note:GAME,text:"You do not know what the other 4 people will put in. How many of your 10 tokens do you put into the shared fund?",type:"choice",kind:"pills",opts:zeroTen,ends:["0 tokens","10 tokens"]},
- ...[1,2,3,4,5,6,7,8,9,10].map(n=>({
+ {id:"Unknown",sec:"B",note:GAME,text:"You do not know what the other 4 people will put in. How many of your 10 tokens do you put into the shared fund?",type:"choice",kind:"pills",opts:zeroTen,ends:["0 tokens","10 tokens"]},
+ ...[0,1,2,3,4,5,6,7,8,9,10].map(n=>({
    id:"G"+n,sec:"B",note:GAME,
    text:`In the previous round, the average contribution of the other 4 people was ${n} token${n>1?"s":""}. How many of your 10 tokens do you put into the shared fund now?`,
    type:"choice",kind:"pills",opts:zeroTen,ends:["0 tokens","10 tokens"]
