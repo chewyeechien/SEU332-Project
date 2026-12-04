@@ -48,27 +48,13 @@ h1{font-size:1.7rem;line-height:1.2;margin:0 0 10px}
 .opt.on{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
 .pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
 .pills .opt{text-align:center;padding:12px 0;font-weight:700}
-.likert{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.likert .opt{text-align:center;padding:16px 0;font-size:1.15rem;font-weight:800}
 .ends{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:8px}
-.numrow{display:flex;gap:10px;align-items:center;margin-top:12px}
-.numrow input{font:inherit;font-size:1.2rem;font-weight:700;width:130px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--text)}
-.numrow input:focus{outline:none;border-color:var(--accent)}
 .nav{display:flex;gap:10px;margin-top:22px;align-items:center}
 .nav .primary{flex:1}
 .err{color:#d6336c;font-size:.9rem;min-height:1.3em;margin-top:10px}
 .center{text-align:center}
 .muted{color:var(--muted)}
 .tick{width:84px;height:84px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:42px;margin:6px auto 16px}
-.res-top{text-align:center;margin-bottom:16px}
-.res-emoji{font-size:54px;line-height:1}
-.res-type{font-size:1.5rem;font-weight:800;margin:6px 0}
-.rbar{margin:12px 0}
-.rbar .row{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem;margin-bottom:4px}
-.rbar .track{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
-.rbar .fill{height:100%;border-radius:99px;background:var(--accent);width:0;transition:width .8s ease}
-.rbar.top .fill{background:linear-gradient(90deg,var(--accent),#a78bfa)}
-.fine{font-size:.82rem;color:var(--muted);margin-top:16px}
 </style>
 </head>
 <body>
@@ -82,37 +68,28 @@ h1{font-size:1.7rem;line-height:1.2;margin:0 0 10px}
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzMfyQMgt6VGrnELkp4Ook5ebR9gEsc9W7aZhB6t0upZ1sJO9JzEchxmETQMYwK_upB/exec";
 // ========================================================================
 
-const LK = ["Strongly disagree","Strongly agree"];
-const L5 = [1,2,3,4,5].map(v=>[v,String(v)]);
-const lik = (id,text)=>({id,sec:"A",text,type:"choice",kind:"likert",opts:L5,ends:LK});
 const zeroTen = [...Array(11).keys()].map(v=>[v,String(v)]);
-const GAME = "The game: you and 4 other people each get 10 tokens. Each person chooses how many tokens (0 to 10) to put into a shared fund and keeps the rest. The fund is doubled and shared equally among all 5 people.";
+const zeroFive = [...Array(6).keys()].map(v=>[v,String(v)]);
+const GAME = "The game: you and 4 other people form a group. Each person gets 10 tokens and chooses how many tokens (0 to 10) to put into a shared fund, keeping the rest. The fund is doubled and shared equally among all 5 people.";
 
 const SECTIONS = {
   D:{name:"About you",color:"var(--c-about)"},
-  A:{name:"Part A · Your style",color:"var(--c-a)"},
-  B:{name:"Part B · Shared-fund game",color:"var(--c-b)"}
+  B:{name:"Shared-fund game",color:"var(--c-b)"}
 };
+
 const STEPS = [
- {id:"age_group",sec:"D",text:"Which age group are you in?",type:"choice",kind:"stack",opts:["18-20","21-23","24-26","27+"].map(v=>[v,v])},
- {id:"gender",sec:"D",text:"What is your gender? (optional)",type:"choice",kind:"stack",optional:true,opts:["Female","Male","Prefer not to say"].map(v=>[v,v])},
+ {id:"age_group",sec:"D",text:"Which age group are you in?",type:"choice",kind:"stack",opts:["18-20","21-23","24-26"].map(v=>[v,v])},
+ {id:"gender",sec:"D",text:"What is your gender?",type:"choice",kind:"stack",opts:["Male","Female","Prefer not to say"].map(v=>[v,v])},
  {id:"field",sec:"D",text:"What is your field of study?",type:"choice",kind:"stack",opts:["Pure & Applied Sciences","Engineering & Built Environment","Medical, Dental, Health & Pharmacy","Arts, Humanities & Social Sciences","Business & Management"].map(v=>[v,v])},
- {id:"P1",sec:"A",text:"How willing are you to take risks in general?",type:"choice",kind:"pills",opts:zeroTen,ends:["0 = not at all","10 = very willing"]},
- {id:"P2",sec:"A",text:"Which would you choose?",type:"choice",kind:"stack",opts:[["sure","A sure RM50"],["gamble","A 50% chance of RM120 (otherwise RM0)"]]},
- {id:"P3",sec:"A",text:"Would you accept a coin flip? Heads you win RM100, tails you lose RM60.",type:"choice",kind:"stack",opts:[["yes","Yes, I would flip"],["no","No, I would not"]]},
- {id:"P4",sec:"A",text:"Which would you choose?",type:"choice",kind:"stack",opts:[["sure","A sure RM50"],["gamble","A 50% chance of RM90 (otherwise RM0)"]]},
- lik("P5","If someone helps me, I feel I should return the favour."),
- lik("P6","When others in a group contribute more, I also contribute more."),
- {id:"P7",sec:"A",text:"You unexpectedly find RM100. How much would you donate to charity?",type:"number",min:0,max:100,unit:"RM",chips:[0,25,50,75,100]},
- lik("P8","I feel upset when someone in a group does not contribute but still benefits."),
- lik("P9","I would rather protect what I already have than try to gain more."),
- lik("P10","In group situations, I usually think of my own interests first."),
- {id:"H1",sec:"B",note:GAME,text:"How many of your 10 tokens do you put into the shared fund?",type:"choice",kind:"pills",opts:zeroTen,ends:["0 tokens","10 tokens"]},
- {id:"H2",sec:"B",note:GAME,text:"You learn the other 4 people put in 8 tokens on average. How many of your 10 tokens do you put in?",type:"choice",kind:"pills",opts:zeroTen,ends:["0 tokens","10 tokens"]},
- {id:"H3",sec:"B",note:GAME,text:"You learn the other 4 people put in 2 tokens on average. How many of your 10 tokens do you put in?",type:"choice",kind:"pills",opts:zeroTen,ends:["0 tokens","10 tokens"]},
- {id:"H4",sec:"B",text:"Which would you choose?",type:"choice",kind:"stack",opts:[["sure","A sure RM30"],["gamble","A 25% chance of RM150 (otherwise RM0)"]]},
- {id:"H5",sec:"B",text:"I feel guilty when I let others do all the work in a group.",type:"choice",kind:"likert",opts:L5,ends:LK},
- {id:"H6",sec:"B",text:"I would lend my notes to a classmate I do not know well.",type:"choice",kind:"likert",opts:L5,ends:LK}
+ {id:"income",sec:"D",text:"What is your monthly income range?",type:"choice",kind:"stack",opts:["No income","Below RM1700","At least RM1700"].map(v=>[v,v])},
+ {id:"greed",sec:"D",text:"Greed scale: how strongly do you want to gain as much as possible for yourself?",type:"choice",kind:"pills",opts:zeroFive,ends:["0 = not at all","5 = extremely"]},
+ {id:"fear",sec:"D",text:"Fear scale: how strongly do you fear losing or ending up worse off?",type:"choice",kind:"pills",opts:zeroFive,ends:["0 = not at all","5 = extremely"]},
+ {id:"G0",sec:"B",note:GAME,text:"You do not know what the other 4 people will put in. How many of your 10 tokens do you put into the shared fund?",type:"choice",kind:"pills",opts:zeroTen,ends:["0 tokens","10 tokens"]},
+ ...[1,2,3,4,5,6,7,8,9,10].map(n=>({
+   id:"G"+n,sec:"B",note:GAME,
+   text:`In the previous round, the average contribution of the other 4 people was ${n} token${n>1?"s":""}. How many of your 10 tokens do you put into the shared fund now?`,
+   type:"choice",kind:"pills",opts:zeroTen,ends:["0 tokens","10 tokens"]
+ }))
 ];
 
 const app = document.getElementById("app");
@@ -123,9 +100,9 @@ function intro(){
   app.innerHTML = `
   <div class="card">
     <h1>Short decision-making survey</h1>
-    <p class="lead">A university behavioural-economics class project. There are no right or wrong answers. Amounts are hypothetical and in Malaysian ringgit (RM).</p>
+    <p class="lead">A university behavioural-economics class project. There are no right or wrong answers. Amounts are hypothetical.</p>
     <div class="facts">
-      <div class="fact"><span style="font-size:22px">⏱️</span><div><b>About 5 minutes</b><span>19 quick questions, one at a time</span></div></div>
+      <div class="fact"><span style="font-size:22px">⏱️</span><div><b>About 5 minutes</b><span>${STEPS.length} quick questions, one at a time</span></div></div>
       <div class="fact"><span style="font-size:22px">🔒</span><div><b>Anonymous</b><span>No name or email is collected</span></div></div>
       <div class="fact"><span style="font-size:22px">🎓</span><div><b>Class project only</b><span>Answers are used for coursework</span></div></div>
     </div>
@@ -139,15 +116,10 @@ function intro(){
 
 function step(){
   const q = STEPS[i], sec = SECTIONS[q.sec], last = i === STEPS.length-1;
-  let body = "";
-  if(q.type === "choice"){
-    const cls = q.kind === "likert" ? "likert" : q.kind === "pills" ? "pills" : "stack";
-    body = `<div class="${cls}">` + q.opts.map(o=>`<button class="opt${String(ans[q.id])===String(o[0])?" on":""}" data-v="${o[0]}">${o[1]}</button>`).join("") + `</div>`;
-    if(q.ends) body += `<div class="ends"><span>${q.ends[0]}</span><span>${q.ends[1]}</span></div>`;
-  } else {
-    body = `<div class="pills">` + q.chips.map(c=>`<button class="opt" data-chip="${c}">${q.unit} ${c}</button>`).join("") + `</div>
-      <div class="numrow"><span class="muted">or type:</span><input id="num" type="number" inputmode="numeric" min="${q.min}" max="${q.max}" step="1" value="${ans[q.id]??""}"><b>${q.unit}</b></div>`;
-  }
+  const cls = q.kind === "pills" ? "pills" : "stack";
+  let body = `<div class="${cls}">` + q.opts.map(o=>`<button class="opt${String(ans[q.id])===String(o[0])?" on":""}" data-v="${o[0]}">${o[1]}</button>`).join("") + `</div>`;
+  if(q.ends) body += `<div class="ends"><span>${q.ends[0]}</span><span>${q.ends[1]}</span></div>`;
+
   app.innerHTML = `
   <div class="top"><div class="meta"><span class="chip" style="--c:${sec.color}">${sec.name}</span><span>Question ${i+1} of ${STEPS.length}</span></div>
     <div class="bar"><i style="width:${(i/STEPS.length)*100}%"></i></div></div>
@@ -158,26 +130,20 @@ function step(){
     <div class="err" id="err"></div>
     <div class="nav">
       ${i>0 ? `<button class="btn ghost" id="back">← Back</button>` : ""}
-      <button class="btn primary" id="next">${last ? "Submit" : (q.optional ? "Next (or skip)" : "Next")}</button>
+      <button class="btn primary" id="next">${last ? "Submit" : "Next"}</button>
     </div>
   </div>`;
   const err = document.getElementById("err");
-  const mark = v => { ans[q.id] = v; document.querySelectorAll(".opt").forEach(b=>b.classList.toggle("on", b.dataset.v!==undefined && b.dataset.v===String(v))); err.textContent=""; };
+  const mark = v => { ans[q.id] = v; document.querySelectorAll(".opt").forEach(b=>b.classList.toggle("on", b.dataset.v===String(v))); err.textContent=""; };
 
   document.querySelectorAll(".opt[data-v]").forEach(b=> b.onclick = ()=>{
     mark(b.dataset.v);
-    if(!last && !q.optional) setTimeout(()=>{ i++; step(); }, 230);
+    if(!last) setTimeout(()=>{ i++; step(); }, 230);
   });
-  if(q.type === "number"){
-    const num = document.getElementById("num");
-    document.querySelectorAll(".opt[data-chip]").forEach(b=> b.onclick = ()=>{ num.value = b.dataset.chip; ans[q.id] = b.dataset.chip; err.textContent=""; });
-    num.oninput = ()=>{ ans[q.id] = num.value.trim(); err.textContent=""; };
-  }
   if(i>0) document.getElementById("back").onclick = ()=>{ i--; step(); };
   document.getElementById("next").onclick = ()=>{
     const v = ans[q.id];
-    if((v===undefined || v==="") && !q.optional){ err.textContent = "Please choose an answer to continue."; return; }
-    if(q.type==="number"){ const n = Number(v); if(!Number.isInteger(n)||n<q.min||n>q.max){ err.textContent = `Please enter a whole number from ${q.min} to ${q.max}.`; return; } }
+    if(v===undefined || v===""){ err.textContent = "Please choose an answer to continue."; return; }
     if(last) submit(); else { i++; step(); }
   };
 }
@@ -192,48 +158,20 @@ async function submit(){
   data.respondent_id = "R" + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
   try{
     await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
-    showResult();
+    showDone();
   }catch(e){
     sending = false; btn.disabled = false; btn.textContent = "Submit";
     err.textContent = "Could not send. Check your internet and press Submit again.";
   }
 }
 
-// ===== RISK-TYPE SCORING (same rule as scoring.py; uses only P1, P2, P3, P4, P9) =====
-const TYPES = ["Risk-averse","Risk-neutral","Risk-seeking","Loss-averse"];
-const PROTOTYPES = {
-  "Risk-averse":  [0.2,0,0,0,0.8],
-  "Risk-neutral": [0.5,1,1,0,0.5],
-  "Risk-seeking": [0.9,1,1,1,0.2],
-  "Loss-averse":  [0.4,1,0,0,0.9]
-};
-const POWER = 4;
-function riskProfile(a){
-  const x = [Number(a.P1)/10, a.P2==="gamble"?1:0, a.P3==="yes"?1:0, a.P4==="gamble"?1:0, (Number(a.P9)-1)/4];
-  const w = {}; let tot = 0;
-  TYPES.forEach(t=>{ const sim = 1 - PROTOTYPES[t].reduce((s,p,k)=>s+Math.abs(x[k]-p),0)/5; w[t]=Math.pow(sim,POWER); tot+=w[t]; });
-  const pct = {}; TYPES.forEach(t=> pct[t]=100*w[t]/tot);
-  const top = TYPES.reduce((b,t)=> pct[t]>pct[b]?t:b, TYPES[0]);
-  return {top,pct};
-}
-const INFO = {
-  "Risk-averse":{e:"🛡️",d:"You prefer certainty and tend to avoid gambles, even when the average payoff is higher. In a group game you may keep more of your tokens for yourself."},
-  "Risk-neutral":{e:"⚖️",d:"You tend to weigh the average outcome and take gambles that pay off on average. In a group game you often follow what the rest of the group does."},
-  "Risk-seeking":{e:"🎲",d:"You are drawn to big possible gains and will take a gamble even when the odds are not in your favour. In a group game you may put in a lot."},
-  "Loss-averse":{e:"🧲",d:"Losses weigh heavily on you: you like chasing gains but avoid options where you could lose what you already have. In a group game a bad result may make you pull back."}
-};
-function showResult(){
-  const {top,pct} = riskProfile(ans);
-  const order = [...TYPES].sort((a,b)=>pct[b]-pct[a]);
-  app.innerHTML = `<div class="card">
-    <div class="res-top"><div class="res-emoji">${INFO[top].e}</div><div class="muted">Your answers were recorded. Thank you! Your closest match:</div>
-    <div class="res-type">${top}</div></div>
-    <p class="lead">${INFO[top].d}</p>
-    ${order.map((t,k)=>`<div class="rbar${k===0?" top":""}"><div class="row"><span>${t}</span><span>${Math.round(pct[t])}%</span></div><div class="track"><div class="fill" data-w="${pct[t].toFixed(1)}"></div></div></div>`).join("")}
-    <p class="fine">This is a fun summary from a few questions, not a psychological test or diagnosis. The percentages show how closely your answers resemble each pattern.</p>
+function showDone(){
+  app.innerHTML = `<div class="card center">
+    <div class="tick">✓</div>
+    <h1>Thank you!</h1>
+    <p class="lead">Your answers have been recorded. You can now close this page.</p>
   </div>`;
   window.scrollTo(0,0);
-  setTimeout(()=>document.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"),60);
 }
 
 intro();
