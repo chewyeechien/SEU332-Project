@@ -1,0 +1,31 @@
+Timestamp,Respondent ID,Age group,Gender,Field of study,Monthly income range,Greed scale (0-5),Fear scale (0-5),"Unknown | Contribution, unknown others (0-10)",G0 | Contribution if previous avg = 0 (0-10),G1 | Contribution if previous avg = 1 (0-10),G2 | Contribution if previous avg = 2 (0-10),G3 | Contribution if previous avg = 3 (0-10),G4 | Contribution if previous avg = 4 (0-10),G5 | Contribution if previous avg = 5 (0-10),G6 | Contribution if previous avg = 6 (0-10),G7 | Contribution if previous avg = 7 (0-10),G8 | Contribution if previous avg = 8 (0-10),G9 | Contribution if previous avg = 9 (0-10),G10 | Contribution if previous avg = 10 (0-10),Risk type (closest match),Risk-averse %,Risk-neutral %,Risk-seeking %,Loss-averse %
+12/5/2026 1:13:32,Rmx98sxfmksm,21-23,Male,"Arts, Humanities & Social Sciences",Below RM1700,4,2,3,2,2,2,4,3,5,3,5,9,9,10,Risk-seeking,4.1,26.6,42.7,26.6
+12/5/2026 1:17:16,Rmx98xqejjlu,24-26,Male,"Arts, Humanities & Social Sciences",Below RM1700,2,3,5,0,1,2,3,4,5,6,7,8,9,10,Risk-neutral,28.5,45.7,9,16.7
+12/5/2026 1:19:06,Rmx9903grsmr,18-20,Female,Business & Management,No income,1,1,5,3,2,4,3,6,6,4,7,6,10,9,Risk-averse,32.2,32.2,32.2,3.4
+12/5/2026 1:21:15,Rmx992v6a37s,21-23,Female,"Medical, Dental, Health & Pharmacy",No income,3,3,4,0,1,2,3,4,5,6,7,8,9,10,Risk-neutral,15.5,42.4,15.5,26.5
+12/5/2026 1:22:33,Rmx994j8gx0k,21-23,Female,"Arts, Humanities & Social Sciences",No income,3,4,3,0,0,1,2,3,4,5,6,7,8,9,Loss-averse,25.5,25.5,8.1,40.9
+12/5/2026 13:45:24,Rmx9znr1v0j6,21-23,Female,Pure & Applied Sciences,No income,4,5,0,0,0,0,0,0,0,0,0,0,0,0,Loss-averse,12.4,12.4,12.4,62.8
+12/5/2026 13:47:18,Rmx9zqaw6abm,21-23,Prefer not to say,Pure & Applied Sciences,No income,5,4,0,0,0,0,0,0,0,0,0,0,0,0,Loss-averse,12.4,12.4,12.4,62.8
+12/5/2026 13:49:34,Rmx9zt7f1vm5,18-20,Male,"Arts, Humanities & Social Sciences",Below RM1700,3,3,4,3,3,3,3,2,2,1,1,1,1,0,Risk-neutral,15.5,42.4,15.5,26.5
+12/5/2026 13:50:57,Rmx9zuzqkay3,21-23,Female,"Arts, Humanities & Social Sciences",No income,3,3,5,4,3,2,2,2,2,1,1,1,1,0,Risk-neutral,15.5,42.4,15.5,26.5
+12/5/2026 13:52:16,Rmx9zwoe00ur,21-23,Male,"Arts, Humanities & Social Sciences",Below RM1700,5,5,0,0,0,0,0,0,0,0,0,0,0,0,Loss-averse,10.5,10.5,10.5,68.6
+12/5/2026 13:53:56,Rmx9zyu0ritg,21-23,Prefer not to say,"Arts, Humanities & Social Sciences",No income,4,1,6,6,6,6,5,5,5,4,3,3,2,1,Risk-seeking,1.7,15.9,66.4,15.9
+12/5/2026 15:19:33,Rmxa30wawnyx,21-23,Female,Pure & Applied Sciences,No income,5,5,5,0,0,0,0,0,2,3,1,1,1,2,Loss-averse,10.5,10.5,10.5,68.6
+12/5/2026 15:21:10,Rmxa330bhxus,21-23,Prefer not to say,Engineering & Built Environment,No income,4,3,0,0,0,0,0,0,0,0,0,0,0,0,Loss-averse,8.1,25.5,25.5,40.9
+12/5/2026 15:23:16,Rmxa35p2h1d2,21-23,Male,"Medical, Dental, Health & Pharmacy",Below RM1700,3,5,4,0,0,1,2,3,4,5,6,7,8,9,Loss-averse,25.2,25.2,6.6,43
+12/5/2026 15:24:49,Rmxa37p762m9,21-23,Male,"Arts, Humanities & Social Sciences",At least RM1700,4,5,10,0,4,4,5,5,6,3,3,5,5,5,Loss-averse,12.4,12.4,12.4,62.8
+12/5/2026 15:26:20,Rmxa39o83c7m,18-20,Male,Business & Management,Below RM1700,2,2,5,5,5,5,4,4,5,5,5,8,6,0,Risk-neutral,19,51.8,19,10.2
+12/5/2026 15:27:23,Rmxa3b007loz,21-23,Prefer not to say,Engineering & Built Environment,At least RM1700,2,2,0,0,0,0,0,0,0,10,10,10,10,10,Risk-neutral,19,51.8,19,10.2
+12/5/2026 16:59:43,Rmxa6lqt5kmf,21-23,Female,Engineering & Built Environment,No income,5,5,5,4,3,2,1,0,0,0,0,0,0,0,Loss-averse,10.5,10.5,10.5,68.6
+12/5/2026 17:02:26,Rmxa6p8magn0,24-26,Male,Pure & Applied Sciences,Below RM1700,3,3,8,8,7,7,6,6,5,5,4,4,3,3,Risk-neutral,15.5,42.4,15.5,26.5
+12/5/2026 17:06:48,Rmxa6uv4w42x,21-23,Male,Engineering & Built Environment,No income,2,2,6,6,0,0,0,0,0,0,0,0,0,0,Risk-neutral,19,51.8,19,10.2
+12/5/2026 17:16:18,Rmxa772llcxh,24-26,Female,"Arts, Humanities & Social Sciences",At least RM1700,4,3,0,4,4,4,4,4,4,4,4,4,4,4,Loss-averse,8.1,25.5,25.5,40.9
+12/5/2026 17:32:25,Rmxa7rt0dvw6,21-23,Male,Business & Management,No income,3,4,5,0,1,2,3,4,5,6,7,8,9,10,Loss-averse,25.5,25.5,8.1,40.9
+12/5/2026 17:34:02,Rmxa7tvzlhcu,21-23,Prefer not to say,"Medical, Dental, Health & Pharmacy",No income,3,3,5,5,1,2,3,4,5,4,3,2,1,0,Risk-neutral,15.5,42.4,15.5,26.5
+12/5/2026 19:00:00,Rmxaawfajqqu,21-23,Female,Pure & Applied Sciences,No income,5,2,0,0,0,0,0,0,0,0,0,0,0,0,Risk-seeking,2.8,26.2,44.7,26.2
+12/5/2026 19:01:10,Rmxaaxxtlk4e,21-23,Male,Business & Management,No income,2,3,0,1,1,2,3,4,5,6,7,8,9,10,Risk-neutral,28.5,45.7,9,16.7
+12/5/2026 19:02:05,Rmxaaz4j0ftm,21-23,Male,Engineering & Built Environment,Below RM1700,3,1,5,0,1,2,3,4,0,0,0,0,0,0,Risk-seeking,5,32.6,52.2,10.3
+12/5/2026 19:03:12,Rmxab0iykqoh,24-26,Female,"Arts, Humanities & Social Sciences",Below RM1700,5,5,5,0,0,0,1,2,3,4,5,6,7,8,Loss-averse,10.5,10.5,10.5,68.6
+12/5/2026 19:04:01,Rmxab1li2080,21-23,Male,Engineering & Built Environment,No income,2,2,10,0,1,2,3,4,5,6,7,8,9,10,Risk-neutral,19,51.8,19,10.2
+12/5/2026 19:04:41,Rmxab2gft4mv,18-20,Female,"Arts, Humanities & Social Sciences",No income,4,4,5,0,0,0,0,2,2,2,4,4,5,5,Loss-averse,14,14,14,58.1
+12/5/2026 22:47:07,Rmxaj0ih0ray,21-23,Female,Pure & Applied Sciences,No income,2,3,4,0,1,2,3,4,5,6,7,8,9,10,Risk-neutral,28.5,45.7,9,16.7
