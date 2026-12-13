@@ -322,7 +322,7 @@ function findAnswer(text){
   return best;
 }
 const RESULTS_CHAT = true;           // allow questions about the study results (the server has its own switch too)
-const RESULTS_OPEN_TO_ALL = false;   // false: only people who have pressed Submit can ask about results; set true once data collection is finished
+const RESULTS_OPEN_TO_ALL = true;   // false: only people who have pressed Submit can ask about results; set true once data collection is finished
 const canSeeResults = ()=> RESULTS_CHAT && (submitted || RESULTS_OPEN_TO_ALL);
 const RESULTS_RE = /(study|survey|group|overall|human|ai agent|ai)s? (results?|findings?)|results? (of|from) the (study|survey)|what did (the )?(others|students|people|respondents|everyone)|how (did|do) (the )?(others|students|respondents|people)|average contribution (was|overall|of the (students|humans?|respondents|people|group|ai))|findings|compare|humans? (and|vs|versus|compared)|ai agents?|greed (level|effect|group)|fear (level|effect|group)|how many (people|students|respondents|participants)/i;
 const USE_AI = true;                 // set to false to use only the built-in FAQ answers
