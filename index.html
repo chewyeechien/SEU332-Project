@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choices &amp; Cooperation Survey</title>
+<style>
+:root{
+  --bg1:#eef1ff;--bg2:#fdf3e7;--card:#ffffff;--text:#1b1f33;--muted:#6a7089;--line:#e2e5f2;
+  --accent:#4f46e5;--accent-soft:#eceaff;--on-accent:#fff;--shadow:0 10px 40px rgba(60,60,130,.12);
+  --c-about:#0ea5a4;--c-a:#4f46e5;--c-b:#e8890c;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg1:#12142a;--bg2:#1d1722;--card:#1e2136;--text:#eceefa;--muted:#9ba1bd;--line:#33375a;
+  --accent:#8b86ff;--accent-soft:#2a2850;--on-accent:#14152b;--shadow:0 10px 40px rgba(0,0,0,.4);
+}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 96px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;margin:6px 0 14px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:18px}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:26px 22px;border:1px solid var(--line);animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 18px}
+.facts{display:grid;gap:10px;margin:0 0 20px}
+.fact{display:flex;gap:12px;align-items:center;background:var(--accent-soft);border-radius:14px;padding:10px 14px}
+.fact b{display:block;font-size:.95rem}.fact span{color:var(--muted);font-size:.88rem}
+.consent{display:flex;gap:12px;align-items:flex-start;padding:14px;border:2px dashed var(--line);border-radius:14px;cursor:pointer;margin-bottom:18px}
+.consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:none}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:14px 22px;cursor:pointer;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.primary{background:var(--accent);color:var(--on-accent);width:100%;font-size:1.05rem}
+.primary:disabled{opacity:.35;cursor:not-allowed}
+.ghost{background:transparent;color:var(--muted);padding:14px 8px}
+.top{position:sticky;top:0;z-index:5;padding:6px 0 12px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#a78bfa);border-radius:99px;transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.85rem;color:var(--muted)}
+.chip{display:inline-block;font-weight:700;font-size:.78rem;padding:4px 12px;border-radius:99px;color:#fff;background:var(--c)}
+.q{font-size:1.25rem;font-weight:700;line-height:1.35;margin:16px 0 18px}
+.note{background:var(--accent-soft);border-radius:14px;padding:12px 14px;font-size:.9rem;color:var(--muted);margin-bottom:6px}
+.stack{display:grid;gap:10px}
+.opt{font:inherit;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:all .15s}
+.opt:hover{border-color:var(--accent)}
+.opt.on{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
+.pills .opt{text-align:center;padding:12px 0;font-weight:700}
+.ends{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:8px}
+.nav{display:flex;gap:10px;margin-top:22px;align-items:center}
+.nav .primary{flex:1}
+.err{color:#d6336c;font-size:.9rem;min-height:1.3em;margin-top:10px}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.tick{width:84px;height:84px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:42px;margin:6px auto 16px}
+.res-top{text-align:center;margin-bottom:16px}
+.res-emoji{font-size:54px;line-height:1}
+.res-type{font-size:1.5rem;font-weight:800;margin:6px 0}
+.rbar{margin:12px 0}
+.rbar .row{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem;margin-bottom:4px}
+.rbar .track{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.rbar .fill{height:100%;border-radius:99px;background:var(--accent);width:0;transition:width .8s ease}
+.rbar.top .fill{background:linear-gradient(90deg,var(--accent),#a78bfa)}
+.fine{font-size:.82rem;color:var(--muted);margin-top:16px}
+/* ===== help chat ===== */
+.chat-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;font:inherit;font-weight:700;border:0;border-radius:99px;padding:12px 18px;background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow);cursor:pointer}
+.chat-panel{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:30;width:min(380px,calc(100vw - 32px));height:min(520px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.chat-panel[hidden]{display:none}
+.chat-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--accent);color:var(--on-accent);font-weight:800}
+.chat-head small{display:block;font-weight:400;opacity:.85;font-size:.75rem}
+.chat-x{font:inherit;font-size:1.3rem;line-height:1;border:0;background:transparent;color:inherit;cursor:pointer;padding:2px 6px}
+.chat-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:.92rem;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+.msg.bot{align-self:flex-start;background:var(--accent-soft);color:var(--text);border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:var(--accent);color:var(--on-accent);border-bottom-right-radius:4px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--line);scrollbar-width:thin}
+.chips button{flex:none;font:inherit;font-size:.8rem;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.chips button:hover{border-color:var(--accent)}
+.chips button.hot{background:var(--accent-soft);border-color:var(--accent)}
+.chat-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;font:inherit;font-size:.95rem;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--text)}
+.chat-form input:focus{outline:none;border-color:var(--accent)}
+.chat-form button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:0 16px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="logo">🤝</div>Choices &amp; Cooperation</div>
+  <div id="app"></div>
+</div>
+
+<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel">💬 Help</button>
+<section class="chat-panel" id="chatPanel" role="dialog" aria-label="Survey help chat" hidden>
+  <div class="chat-head"><div>Survey helper<small>Please don't type personal information</small></div><button class="chat-x" id="chatClose" type="button" aria-label="Close help chat">×</button></div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="chips" id="chatChips"></div>
+  <form class="chat-form" id="chatForm" autocomplete="off">
+    <input id="chatInput" type="text" maxlength="200" placeholder="Ask about the survey…" aria-label="Type your question">
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+
+<script>
+// ===== PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BETWEEN THE QUOTES =====
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzMfyQMgt6VGrnELkp4Ook5ebR9gEsc9W7aZhB6t0upZ1sJO9JzEchxmETQMYwK_upB/exec";
+// ========================================================================
+
+const zeroTen = [...Array(11).keys()].map(v=>[v,String(v)]);
+const zeroFive = [...Array(6).keys()].map(v=>[v,String(v)]);
+const GAME = "The game: you and 4 other people form a group. Each person gets 10 tokens and chooses how many tokens (0 to 10) to put into a shared fund, keeping the rest. The fund is doubled and shared equally among all 5 people.";
+
+const SECTIONS = {
+  D:{name:"About you",color:"var(--c-about)"},
+  B:{name:"Shared-fund game",color:"var(--c-b)"}
+};
+
+const STEPS = [
+ {id:"age_group",sec:"D",text:"Which age group are you in?",type:"choice",kind:"stack",opts:["18-20","21-23","24-26"].map(v=>[v,v])},
+ {id:"gender",sec:"D",text:"What is your gender?",type:"choice",kind:"stack",opts:["Male","Female","Prefer not to say"].map(v=>[v,v])},
+ {id:"field",sec:"D",text:"What is your field of study?",type:"choice",kind:"stack",opts:["Pure & Applied Sciences","Engineering & Built Environment","Medical, Dental, Health & Pharmacy","Arts, Humanities & Social Sciences","Business & Management"].map(v=>[v,v])},
+ {id:"income",sec:"D",text:"What is your monthly income range?",type:"choice",kind:"stack",opts:["No income","Below RM1700","At least RM1700"].map(v=>[v,v])},
+ {id:"greed",sec:"D",text:"Greed scale: how strongly do you want to gain as much as possible for yourself?",type:"choice",kind:"pills",opts:zeroFive,ends:["0 = not at all","5 = extremely"]},
+ {id:"fear",sec:"D",text:"Fear scale: how strongly do you fear losing or ending up worse off?",type:"choice",kind:"pills",opts:zeroFive,ends:["0 = not at all","5 = extremely"]},
+ {id:"Unknown",sec:"B",note:GAME,text:"You do not know what the other 4 people will put in. How many of your 10 tokens do you put into the shared fund?",type:"choice",kind:"pills",opts:zeroTen,ends:["0 tokens","10 tokens"]},
+ ...[0,1,2,3,4,5,6,7,8,9,10].map(n=>({
+   id:"G"+n,sec:"B",note:GAME,
+   text:`In the previous round, the average contribution of the other 4 people was ${n} token${n>1?"s":""}. How many of your 10 tokens do you put into the shared fund now?`,
+   type:"choice",kind:"pills",opts:zeroTen,ends:["0 tokens","10 tokens"]
+ }))
+];
+
+const app = document.getElementById("app");
+const ans = {};
+let i = 0, sending = false, submitted = false;
+
+function intro(){
+  app.innerHTML = `
+  <div class="card">
+    <h1>Short decision-making survey</h1>
+    <p class="lead">A university behavioural-economics class project. There are no right or wrong answers. Amounts are hypothetical.</p>
+    <div class="facts">
+      <div class="fact"><span style="font-size:22px">⏱️</span><div><b>About 5 minutes</b><span>${STEPS.length} quick questions, one at a time</span></div></div>
+      <div class="fact"><span style="font-size:22px">🔒</span><div><b>Anonymous</b><span>No name or email is collected</span></div></div>
+      <div class="fact"><span style="font-size:22px">🎓</span><div><b>Class project only</b><span>Answers are used for coursework</span></div></div>
+    </div>
+    <label class="consent"><input type="checkbox" id="consent"><span>I am 18 or older and agree to take part. I understand my anonymous answers will be used for a class project.</span></label>
+    <p class="fine" style="margin:0 0 14px">Optional 💬 Help chat: questions it cannot answer itself may be sent to an AI service (Google Gemini). Please do not type personal information there. Your survey answers never go to the AI. After you submit, the chat can also answer questions about the overall study results.</p>
+    <button class="btn primary" id="start" disabled>Start</button>
+  </div>`;
+  const c = document.getElementById("consent"), s = document.getElementById("start");
+  c.onchange = ()=> s.disabled = !c.checked;
+  s.onclick = ()=>{ i = 0; step(); };
+}
+
+function step(){
+  const q = STEPS[i], sec = SECTIONS[q.sec], last = i === STEPS.length-1;
+  const cls = q.kind === "pills" ? "pills" : "stack";
+  let body = `<div class="${cls}">` + q.opts.map(o=>`<button class="opt${String(ans[q.id])===String(o[0])?" on":""}" data-v="${o[0]}">${o[1]}</button>`).join("") + `</div>`;
+  if(q.ends) body += `<div class="ends"><span>${q.ends[0]}</span><span>${q.ends[1]}</span></div>`;
+
+  app.innerHTML = `
+  <div class="top"><div class="meta"><span class="chip" style="--c:${sec.color}">${sec.name}</span><span>Question ${i+1} of ${STEPS.length}</span></div>
+    <div class="bar"><i style="width:${(i/STEPS.length)*100}%"></i></div></div>
+  <div class="card">
+    ${q.note ? `<div class="note">${q.note}</div>` : ""}
+    <div class="q">${q.text}</div>
+    ${body}
+    <div class="err" id="err"></div>
+    <div class="nav">
+      ${i>0 ? `<button class="btn ghost" id="back">← Back</button>` : ""}
+      <button class="btn primary" id="next">${last ? "Submit" : "Next"}</button>
+    </div>
+  </div>`;
+  const err = document.getElementById("err");
+  const mark = v => { ans[q.id] = v; document.querySelectorAll(".opt").forEach(b=>b.classList.toggle("on", b.dataset.v===String(v))); err.textContent=""; };
+
+  document.querySelectorAll(".opt[data-v]").forEach(b=> b.onclick = ()=>{
+    mark(b.dataset.v);
+    if(!last) setTimeout(()=>{ i++; step(); }, 230);
+  });
+  if(i>0) document.getElementById("back").onclick = ()=>{ i--; step(); };
+  document.getElementById("next").onclick = ()=>{
+    const v = ans[q.id];
+    if(v===undefined || v===""){ err.textContent = "Please choose an answer to continue."; return; }
+    if(last) submit(); else { i++; step(); }
+  };
+}
+
+async function submit(){
+  if(sending) return;
+  const err = document.getElementById("err");
+  if(!SCRIPT_URL){ err.textContent = "Setup incomplete: SCRIPT_URL is empty in index.html."; return; }
+  sending = true;
+  const btn = document.getElementById("next"); btn.disabled = true; btn.textContent = "Sending…";
+  const data = {}; STEPS.forEach(s=> data[s.id] = ans[s.id] ?? "");
+  data.respondent_id = "R" + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+  try{
+    await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+    showDone();
+  }catch(e){
+    sending = false; btn.disabled = false; btn.textContent = "Submit";
+    err.textContent = "Could not send. Check your internet and press Submit again.";
+  }
+}
+
+// ===== RISK-TYPE SCORING (uses only the Greed and Fear scales; same rule as Code.gs) =====
+const TYPES = ["Risk-averse","Risk-neutral","Risk-seeking","Loss-averse"];
+// prototype = [greed/5, fear/5]
+const PROTOTYPES = {
+  "Risk-averse":  [0.2,0.8],
+  "Risk-neutral": [0.5,0.5],
+  "Risk-seeking": [0.8,0.2],
+  "Loss-averse":  [0.8,0.8]
+};
+const POWER = 4;
+function riskProfile(a){
+  const x = [Number(a.greed)/5, Number(a.fear)/5];
+  const w = {}; let tot = 0;
+  TYPES.forEach(t=>{ const sim = 1 - PROTOTYPES[t].reduce((s,p,k)=>s+Math.abs(x[k]-p),0)/2; w[t]=Math.pow(sim,POWER); tot+=w[t]; });
+  const pct = {}; TYPES.forEach(t=> pct[t]=100*w[t]/tot);
+  const top = TYPES.reduce((b,t)=> pct[t]>pct[b]?t:b, TYPES[0]);
+  return {top,pct};
+}
+const INFO = {
+  "Risk-averse":{e:"🛡️",d:"You prefer certainty and tend to avoid risk. In a group game you may keep more of your tokens for yourself."},
+  "Risk-neutral":{e:"⚖️",d:"You tend to weigh gains and fears in a balanced way. In a group game you often follow what the rest of the group does."},
+  "Risk-seeking":{e:"🎲",d:"You are drawn to possible gains and are not much held back by fear of loss. In a group game you may put in a lot."},
+  "Loss-averse":{e:"🧲",d:"You want to gain, but losses weigh heavily on you. In a group game a bad result may make you pull back."}
+};
+function showDone(){
+  submitted = true;
+  const {top,pct} = riskProfile(ans);
+  const order = [...TYPES].sort((a,b)=>pct[b]-pct[a]);
+  app.innerHTML = `<div class="card">
+    <div class="res-top"><div class="res-emoji">${INFO[top].e}</div><div class="muted">Your answers were recorded. Thank you! Your closest match:</div>
+    <div class="res-type">${top}</div></div>
+    <p class="lead">${INFO[top].d}</p>
+    ${order.map((t,k)=>`<div class="rbar${k===0?" top":""}"><div class="row"><span>${t}</span><span>${Math.round(pct[t])}%</span></div><div class="track"><div class="fill" data-w="${pct[t].toFixed(1)}"></div></div></div>`).join("")}
+    <p class="fine">This is a fun summary based on your Greed and Fear scores, not a psychological test or diagnosis. The percentages show how closely your answers resemble each pattern.</p>
+    <p class="fine">Tip: tap 💬 Help to ask about the overall study results.</p>
+  </div>`;
+  window.scrollTo(0,0);
+  setTimeout(()=>document.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"),60);
+}
+
+// ===== HELP CHAT (a built-in FAQ helper: nothing typed here is saved or sent anywhere) =====
+const CONTACT = ""; // e.g. "yourname@student.usm.my"  (leave empty to hide)
+const contactLine = CONTACT ? `You can email ${CONTACT}.` : "Please ask the person who shared this survey link with you.";
+
+const FAQ = [
+ {label:"What is this survey?", keys:["what is this survey","purpose","research","project","course","class","who is running","who made","about this survey"],
+  a:"This is a short decision-making survey for a university behavioural-economics class project. It looks at how people choose in a shared-fund game and how those choices relate to simple background questions."},
+ {label:"How long does it take?", keys:["how long","how many question","time","minutes","duration","how much longer"],
+  a:`It takes about 5 minutes. There are ${STEPS.length} questions, shown one at a time. The bar at the top shows your progress.`},
+ {label:"Is it anonymous?", keys:["anonymous","privacy","private","name","email","identify","personal","confidential","safe","who can see","who sees","data","stored","store","saved","save"],
+  a:"Yes. No name, email or phone number is collected. Each response gets a random ID that cannot be linked to you. Your answers are sent only when you press Submit, and are saved in a spreadsheet used for the class project. This help chat does not save what you type. If it cannot answer from its built-in topics, your question text (never your survey answers) may be sent to an AI service (Google Gemini) to answer it, so please do not type personal information."},
+ {label:"Who can take part?", keys:["eligible","who can","age limit","18","student","allowed","qualify","join","participate","take part"],
+  a:"You need to be 18 or older and agree to take part by ticking the box on the first page. The age groups in the survey are 18-20, 21-23 and 24-26."},
+ {label:"Is the money real?", keys:["real money","real","paid","payment","reward","prize","incentive","hypothetical","pay me","get money","earn"],
+  a:"No. All amounts and tokens are hypothetical, and there is no payment or prize. There are no right or wrong answers, so please answer the way you really would."},
+ {label:"How does the game work?", keys:["rule","how does the game","how do i play","game work","shared fund","fund","tokens","token","double","group of","play"],
+  a:"You and 4 other people form a group of 5. Each person gets 10 tokens and chooses how many tokens (0 to 10) to put into a shared fund, keeping the rest. The fund is doubled and shared equally among all 5 people, whether or not they put anything in."},
+ {label:"How is my result worked out?", keys:["payoff","pay off","calculate","formula","how much do i get","earnings","outcome","example","score","what do i end up"],
+  a:"Your result = the tokens you keep + 2/5 of the total put into the fund by all 5 people (the doubled fund divided by 5).\n\nTwo examples: if all 5 people put in 10 tokens, each ends with 20. If all 5 put in 0, each ends with 10. What you end up with depends on both your choice and what the others choose."},
+ {label:"What is \"previous round average\"?", keys:["previous round","previous average","average contribution","avg","other 4","other four","others put","last round","round"],
+  a:"Some questions say what the other 4 people put in on average in a previous round, for example 3 tokens. Imagine that this really happened and answer how many of your own 10 tokens you would put in. You are not playing a real round with anyone: you are telling us what you would do in each situation."},
+ {label:"What do Greed and Fear mean?", keys:["greed","greedy","fear","afraid","scared","scale","0 to 5","0-5","rate myself"],
+  a:"Both are quick self-ratings from 0 to 5.\n• Greed: how strongly you want to gain as much as possible for yourself (0 = not at all, 5 = extremely).\n• Fear: how strongly you fear losing or ending up worse off (0 = not at all, 5 = extremely).\nChoose the number that feels closest to you. It is a feeling, not a test."},
+ {label:"Income question", keys:["income","money i earn","allowance","salary","rm1700","1700","part-time","part time","scholarship"],
+  a:"Choose the range that is closest to your own approximate monthly income, for example from an allowance or part-time work. If you have none, choose \"No income\". The ranges are only used to describe the group of respondents."},
+ {label:"Field of study", keys:["field","faculty","course","programme","program","major","degree","double major"],
+  a:"Choose the group that is closest to your programme. If you are unsure, pick the one that fits best."},
+ {label:"Why ask gender and age?", keys:["gender","why do you ask","why ask","prefer not to say","age group","sensitive"],
+  a:"Age group, gender, field and income are asked only to describe who answered the survey. You can choose \"Prefer not to say\" for gender."},
+ {label:"Can I go back or stop?", keys:["back","change","go back","edit","mistake","wrong answer","stop","quit","leave","exit","close","pause","skip"],
+  a:"Press \"← Back\" to change an earlier answer. Every question needs an answer to continue (so the results are complete). You can stop at any time by closing the page: nothing is sent until you press Submit."},
+ {label:"Submit problem", keys:["submit","sending","could not send","error","not working","stuck","bug","internet","twice","again","already"],
+  a:"If you see \"Could not send\", check your internet and press Submit again. After the thank-you result appears, your answers were recorded. Please complete the survey only once."},
+ {label:"What is the final result?", keys:["result","closest match","risk-averse","risk averse","risk type","risk-seeking","loss-averse","type","percent","%","match"],
+  a:"After you submit, you see a fun summary of the pattern your Greed and Fear scores are closest to. It is not a psychological test or a diagnosis, and it does not affect anything."},
+ {label:"Contact", keys:["contact","email you","reach","help","complaint","question about","lecturer","teacher","supervisor","ask someone","report"],
+  a:`If you need more help or have a concern about the survey: ${contactLine}`},
+ {label:"Can you tell me what to answer?", keys:["what should i","should i put","should i answer","what to answer","best answer","best strategy","strategy","recommend","advice","what do others","what would others","what do most","most people","right answer","correct answer","optimal","how much should","what would you"],
+  a:"I can't suggest or hint at answers. There are no right or wrong answers, and the study only works if everyone answers honestly in their own way. I can explain what a question means, though."}
+];
+
+// Short, neutral explanation of the question currently on screen
+function explainCurrent(){
+  const onQ = document.querySelector("#app .q");
+  if(!onQ) return "There is no question on screen right now. Pick a topic below or type your question.";
+  const q = STEPS[i];
+  if(q.id==="age_group") return "Choose the age group you belong to today.";
+  if(q.id==="gender") return "Choose the option that fits you. \"Prefer not to say\" is fine. This is only used to describe who answered.";
+  if(q.id==="field") return "Choose the group closest to your programme of study.";
+  if(q.id==="income") return "Choose the range closest to your own monthly income (for example allowance or part-time work).";
+  if(q.id==="greed") return "Rate from 0 to 5 how strongly you want to gain as much as possible for yourself. 0 = not at all, 5 = extremely.";
+  if(q.id==="fear") return "Rate from 0 to 5 how strongly you fear losing or ending up worse off. 0 = not at all, 5 = extremely.";
+  if(q.id==="Unknown") return "In the shared-fund game you do not know what the other 4 people will put in. Say how many of your 10 tokens you would put into the fund (0 to 10).";
+  if(/^G\d+$/.test(q.id)) return `Imagine that in the previous round the other 4 people put in ${q.id.slice(1)} token${q.id.slice(1)==="1"?"":"s"} each on average. Say how many of your own 10 tokens you would put into the fund now (0 to 10). It is an imagined situation, not a real round.`;
+  return "Choose the answer that fits you best.";
+}
+
+const chat = {
+  fab: document.getElementById("chatFab"), panel: document.getElementById("chatPanel"),
+  log: document.getElementById("chatLog"), chips: document.getElementById("chatChips"),
+  form: document.getElementById("chatForm"), input: document.getElementById("chatInput"), greeted: false
+};
+function addMsg(role, text){
+  const m = document.createElement("div");
+  m.className = "msg " + role; m.textContent = text;          // textContent: typed text can never run as code
+  chat.log.appendChild(m); chat.log.scrollTop = chat.log.scrollHeight;
+  return m;
+}
+function botSay(text){ setTimeout(()=>addMsg("bot", text), 250); }
+function findAnswer(text){
+  const t = " " + text.toLowerCase() + " ";
+  let best = null, score = 0;
+  FAQ.forEach(f=>{ let s = 0; f.keys.forEach(k=>{ if(t.includes(k)) s += k.length > 4 ? 2 : 1; }); if(s > score){ score = s; best = f; } });
+  return best;
+}
+const RESULTS_CHAT = true;           // allow questions about the study results (the server has its own switch too)
+const RESULTS_OPEN_TO_ALL = false;   // false: only people who have pressed Submit can ask about results; set true once data collection is finished
+const canSeeResults = ()=> RESULTS_CHAT && (submitted || RESULTS_OPEN_TO_ALL);
+const RESULTS_RE = /(study|survey|group|overall|human|ai agent|ai)s? (results?|findings?)|results? (of|from) the (study|survey)|what did (the )?(others|students|people|respondents|everyone)|how (did|do) (the )?(others|students|respondents|people)|average contribution (was|overall|of the (students|humans?|respondents|people|group|ai))|findings|compare|humans? (and|vs|versus|compared)|ai agents?|greed (level|effect|group)|fear (level|effect|group)|how many (people|students|respondents|participants)/i;
+const USE_AI = true;                 // set to false to use only the built-in FAQ answers
+const CHAT_SID = "c" + Math.random().toString(36).slice(2, 12);   // random per visit, used only for the message limit
+const chatHistory = [];
+function remember(q, a){ chatHistory.push({role:"user", text:q}, {role:"model", text:a}); while(chatHistory.length > 8) chatHistory.shift(); }
+const NO_ANSWER = "Sorry, I am not sure about that. Please pick one of the topics below, or " + (CONTACT ? "email " + CONTACT + "." : "ask the person who shared this survey with you.");
+const AI_ERRORS = {
+  visitor_limit: "You have reached the message limit for the help chat. Please use the topic buttons below.",
+  busy: "The helper is very busy right now. Please try a topic button below, or try again later."
+};
+async function askAI(text){
+  const ctl = new AbortController(); const timer = setTimeout(()=>ctl.abort(), 25000);
+  try{
+    const res = await fetch(SCRIPT_URL, {method:"POST", signal:ctl.signal, headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({action:"chat", sid:CHAT_SID, message:text, history:chatHistory.slice(-4), results_ok:canSeeResults()})});
+    return await res.json();
+  } finally { clearTimeout(timer); }
+}
+async function viaAI(text){
+  if(!USE_AI || !SCRIPT_URL){ botSay(NO_ANSWER); return; }
+  const wait = addMsg("bot", "…");
+  try{
+    const r = await askAI(text);
+    if(r && r.ok){ wait.textContent = r.reply; remember(text, r.reply); }
+    else wait.textContent = AI_ERRORS[r && r.error] || NO_ANSWER;
+  }catch(e){ wait.textContent = NO_ANSWER; }
+  chat.log.scrollTop = chat.log.scrollHeight;
+}
+async function ask(text){
+  addMsg("me", text);
+  if(/explain|this question|what does this (mean|ask)|don.?t understand|confus|unclear|what do i (do|choose)/i.test(text)){ const a = explainCurrent(); botSay(a); remember(text, a); return; }
+  if(RESULTS_CHAT && RESULTS_RE.test(text) && !/\bmy\b/i.test(text)){        // a question about the study results
+    if(!canSeeResults()){ const a = "The overall study results can be discussed after you press Submit on your own answers, so that they do not influence what you answer."; botSay(a); remember(text, a); return; }
+    await viaAI(text); return;
+  }
+  const hit = findAnswer(text);
+  if(hit){ botSay(hit.a); remember(text, hit.a); return; }
+  await viaAI(text);
+}
+(function buildChips(){
+  const first = document.createElement("button");
+  first.type = "button"; first.className = "hot"; first.textContent = "Explain this question";
+  first.onclick = ()=>{ addMsg("me","Explain this question"); botSay(explainCurrent()); };
+  chat.chips.appendChild(first);
+  if(RESULTS_CHAT){
+    const rb = document.createElement("button");
+    rb.type = "button"; rb.className = "hot"; rb.textContent = "Study results";
+    rb.onclick = ()=>{
+      addMsg("me","Study results");
+      botSay(canSeeResults()
+        ? "You can ask me about the overall results, for example:\n• What was the average contribution of the students?\n• Does greed or fear change how much people put in?\n• How do the students compare with the AI agents?"
+        : "The overall study results can be discussed after you press Submit on your own answers, so that they do not influence what you answer.");
+    };
+    chat.chips.appendChild(rb);
+  }
+  FAQ.forEach(f=>{
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = f.label;
+    b.onclick = ()=>{ addMsg("me", f.label); botSay(f.a); };
+    chat.chips.appendChild(b);
+  });
+})();
+function openChat(open){
+  chat.panel.hidden = !open; chat.fab.setAttribute("aria-expanded", String(open));
+  chat.fab.textContent = open ? "✕ Close" : "💬 Help";
+  if(open){
+    if(!chat.greeted){ chat.greeted = true; addMsg("bot","Hi! I can explain the survey, the shared-fund game and what each question means. I can't tell you how to answer, because there are no right or wrong answers.\n\nPick a topic below or type your question. If I can't answer from my built-in topics, an AI service (Google Gemini) may help; please don't type personal information."); }
+    chat.input.focus();
+  }
+}
+chat.fab.onclick = ()=> openChat(chat.panel.hidden);
+document.getElementById("chatClose").onclick = ()=> openChat(false);
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !chat.panel.hidden) openChat(false); });
+chat.form.onsubmit = e=>{ e.preventDefault(); const t = chat.input.value.trim(); if(!t) return; chat.input.value = ""; ask(t); };
+
+intro();
+</script>
+</body>
+</html>
