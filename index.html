@@ -83,6 +83,11 @@ h1{font-size:1.7rem;line-height:1.2;margin:0 0 10px}
 .chat-form input{flex:1;min-width:0;font:inherit;font-size:.95rem;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--text)}
 .chat-form input:focus{outline:none;border-color:var(--accent)}
 .chat-form button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:0 16px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+.msg.wide{max-width:100%;width:100%;flex:none;white-space:normal;padding:10px 8px}
+.wide p{margin:0 0 8px}.wide h4{margin:14px 0 4px;font-size:.88rem}
+.wide table{width:100%;border-collapse:collapse;font-size:.76rem;background:var(--card);text-align:center}
+.wide th,.wide td{border:1px solid var(--line);padding:4px 2px}
+.wide .small{font-size:.72rem;color:var(--muted);margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -308,7 +313,9 @@ const chat = {
   log: document.getElementById("chatLog"), chips: document.getElementById("chatChips"),
   form: document.getElementById("chatForm"), input: document.getElementById("chatInput"), greeted: false
 };
+function clearChat(){ chat.log.textContent = ""; chatHistory.length = 0; }
 function addMsg(role, text){
+  if(role === "me") clearChat();   // show only the newest question and answer
   const m = document.createElement("div");
   m.className = "msg " + role; m.textContent = text;          // textContent: typed text can never run as code
   chat.log.appendChild(m); chat.log.scrollTop = chat.log.scrollHeight;
@@ -352,8 +359,127 @@ async function viaAI(text){
   }catch(e){ wait.textContent = NO_ANSWER; }
   chat.log.scrollTop = chat.log.scrollHeight;
 }
+// ===== BUILT-IN RESULT ANSWERS (instant, no AI needed). Update the numbers if your data changes. =====
+const LEVELS = {
+  greed:["nobody chose this level.","not shown, because fewer than 3 people chose it.","2.86 tokens (n=7).","2.74 tokens (n=9).","2.39 tokens (n=7).","0.77 tokens (n=6)."],
+  fear:["nobody chose this level.","4.23 tokens (n=3).","2.23 tokens (n=6).","2.83 tokens (n=10).","0.85 tokens (n=4).","2.00 tokens (n=7)."]
+};
+const CAUTION = " This is a descriptive pattern from a small sample, not proof.";
+function resultAnswer(text){
+  const t = text.toLowerCase().replace(/[-–]/g," ").replace(/\s+/g," ");
+  const has = re => re.test(t);
+  if(has(/\b(should i|shall i|what to (put|answer)|best (answer|strategy))\b/)) return null;   // never advise
+
+  const ai = has(/\bai\b|\bagents?\b|\bbots?\b/), human = has(/\bhumans?\b|\bstudents?\b|\breal (people|respondents)\b/);
+  const greed = has(/\bgreed/), fear = has(/\bfear|\bafraid/);
+  const howMany = has(/how many|number of|percent|%|proportion|share of|breakdown|distribution/);
+  const biggest = has(/biggest|largest|\bmost\b|common|majority/);
+
+  // short summary of everything
+  if(has(/summar|overview|overall (results?|findings?)|main (results?|findings?)|^ ?(study )?(results?|findings?) ?[?.!]?$|rumus|ringkas|总结|摘要/))
+    return "Summary:\n• 30 students put in 2.39 of 10 tokens on average; 300 AI agents put in 0.96.\n• Students fell from 3.90 (round 1) to 2.20 (round 10).\n• High greed: 1.64 vs low 3.23. High fear: 1.58 vs low 2.90.\nSmall sample, so these are patterns, not proof.";
+
+  // method and limits
+  if(has(/limitation|weakness|drawback|limits? (of|to)|how reliable/))
+    return "Limitations: small sample (30 people, 6 groups of 5), one university, hypothetical money, the game was replayed from stated answers (not played live), and Greed and Fear are single self-rated questions. The results are descriptive patterns, not proof.";
+  if((greed||fear) && has(/caus|prove|proof|definitely|certainly|conclude/))
+    return "No. You cannot say greed or fear definitely causes lower contributions. It is only a descriptive pattern from 30 students, with single self-rated questions.";
+  if(has(/how (was|is|were) (the )?game.{0,10}(played|run|done|simulated)|how did (they|people|students|participants) play|\bmethod|replay|play(ed)? live/))
+    return "People did not play live. Each person said how many tokens they would put in, and Python replayed a 10-round game from those answers: groups of 5, the same group every round, with the fund doubled and shared equally. The money is hypothetical.";
+
+  // why something is zero or missing
+  if(ai && has(/\bwhy\b/) && greed && has(/\b0\b|zero|nothing/))
+    return "Because it is built into their rule: the researchers' rule makes agents with Greed 4 or 5 always contribute 0. So the Greed effect for AI agents is by design, not a finding.";
+  if((greed||fear) && has(/why/) && has(/no result|not shown|hidden|missing|no data|not (available|there)|isn.?t there|no .{0,15}for/))
+    return has(/\b0\b/) ? "There is no result for level 0 because no student chose it." : "The Greed level 1 result is hidden because fewer than 3 people chose it, which protects their privacy and avoids reading too much into very few answers.";
+
+  // sample
+  if(!has(/\bwhy\b/)){
+    if(has(/\bincome\b/) && (howMany||biggest)) return "Monthly income: No income 18, Below RM1700 9, At least RM1700 3 (30 students).";
+    if(has(/field|faculty|\bmajor\b|discipline/) && (howMany||biggest)) return "Arts, Humanities & Social Sciences has the most respondents (11). Then Engineering & Built Environment 6, Pure & Applied Sciences 6, Business & Management 4, and Medical, Dental, Health & Pharmacy 3.";
+    if(has(/\bage\b|age group|how old/) && (howMany||biggest)) return "The biggest age group is 21-23, with 22 people. The others: 18-20 has 4 and 24-26 has 4.";
+    if(has(/gender|\b(fe)?males?\b|\b(wo)?men\b/) && (howMany||biggest)) return "Gender: Female 12, Male 13, Prefer not to say 5.";
+  }
+
+  // contributed nothing
+  if(has(/nothing|\bzero\b|\b0\b|free rid/) && has(/contribut|put|gave|give|free rid/) && (howMany || has(/more (ai|agents|students|humans)/))){
+    if(ai && human) return "More AI agents: 33% of agents (100 of 300) averaged 0, compared with 20% of students (6 of 30).";
+    if(ai) return "33% of AI agents (100 of 300) contributed 0 on average.";
+    return "20% of students (6 of 30) contributed 0 on average.";
+  }
+
+  // payoff
+  if(has(/earn|payoff|pay off/) && (ai || human || has(/average|per round/)))
+    return "Humans earned more: about 12.39 tokens per round, compared with 10.96 for the AI agents.";
+
+  // greed and fear
+  const lv = t.match(/(greed|fear)(?: level| scale| score)?(?: of| =)? ?([0-5])\b(?! to)/) || t.match(/level ([0-5]) (?:of )?(greed|fear)/);
+  if(lv){
+    const kind = /greed|fear/.test(lv[1]) ? lv[1] : lv[2], n = Number(/\d/.test(lv[1]) ? lv[1] : lv[2]);
+    return `Students with ${kind === "greed" ? "Greed" : "Fear"} level ${n}: ` + LEVELS[kind][n] + (ai ? " (These are human results.)" : "");
+  }
+  if((greed||fear) && has(/contribut|\bput|\bgive|\bless\b|\bmore\b|effect|affect|influence|happen|relat|\bhigh\b|\blow\b|result/) && !has(/\bmean(s|ing)?\b|what is (the )?(greed|fear) scale/)){
+    if(ai) return "AI agents by group: Greed low 1.55, medium 1.15, high 0.00. Fear low 1.16, medium 0.98, high 0.67. The Greed effect is built into their rule.";
+    const g = "Yes, in this sample. High-greed students (4-5) contributed 1.64 tokens on average, compared with 3.23 for low greed (0-2); medium was 2.74.";
+    const f = "High-fear students (4-5) contributed less: 1.58 tokens on average, compared with 2.90 for low fear (0-2); medium was 2.83.";
+    return (greed && fear ? g + "\n\n" + f : greed ? g : f) + CAUTION;
+  }
+
+  // reaction to others
+  if(has(/react|reaction curve|respond (to|when)|(when|if) (the )?others? .{0,15}(contribut|put|give)/))
+    return "People put in more when others put in more: the reaction curve rises from 1.70 tokens (others' average 0) to 4.50 (others' average 10), with a small dip to 1.57 at 1. They still give less than the others' average at higher levels.";
+
+  // round 1 and change over rounds
+  if(has(/round (1|one)\b(?! to)|first round/) && !has(/round 10|change|trend/) && (ai || has(/similar|same|compare/)))
+    return "Yes, fairly similar in round 1: humans put in 3.90 tokens and AI agents 4.30. The gap opens in later rounds.";
+  if(!has(/previous round/) && has(/rounds?\b|over time/) && has(/chang|trend|over|across|from|to round|by round|each round|drop|fall|declin/)){
+    const h = "Humans: from 3.90 in round 1 down to 2.20 in round 10, stable (about 2.1-2.2) from round 3.";
+    const a = "AI agents: from 4.30 in round 1 down to 0.19 in round 10, almost 0.";
+    return ai && !human ? a : human && !ai ? h : h + "\n" + a;
+  }
+
+  // humans vs AI, then averages
+  if((ai && has(/compar|\bvs\b|versus|differ|than|similar/)) || has(/compar.{0,20}(human|student).{0,20}(ai|agent)/))
+    return "Students contributed more: 2.39 tokens on average compared with 0.96 for AI agents. Both started close (3.90 vs 4.30), but AI fell to almost 0 (0.19) while humans stayed around 2.2.";
+  if(!has(/previous|what does|what is .{0,10}mean/) && has(/average|\bmean\b|how much/) && has(/contribut|put in|tokens?\b|give|gave/)){
+    if(ai) return "The AI agents contributed 0.96 tokens out of 10 on average over 10 rounds.";
+    if(human || has(/average contribution|people|respondents|participants|they\b/)) return "The students contributed 2.39 tokens out of 10 on average over 10 rounds.";
+  }
+
+  // sample size
+  if(has(/sample size|(how many|number of) (people|students|respondents|participants|humans).{0,30}(answer|took|take|join|did|complet|survey|study|respond|were|are there)|(how many|number of) (respondents|participants)/))
+    return "30 university students answered the survey.";
+  return null;
+}
+
+// ===== STUDY RESULTS TABLES. Update the numbers if your data changes. =====
+const ROUND_H = [3.90,2.60,2.10,2.13,2.23,2.23,2.20,2.17,2.17,2.20];
+const ROUND_AI = [4.30,1.98,1.09,0.66,0.44,0.32,0.26,0.21,0.20,0.19];
+function resultsHTML(){
+  const f = v => v === null ? "–" : v.toFixed(2);
+  const table = (first, rows) => `<table><tr><th rowspan="2">${first}</th><th colspan="2">Human</th><th colspan="2">AI agents</th></tr><tr><th>Contrib.</th><th>Payoff</th><th>Contrib.</th><th>Payoff</th></tr>` +
+    rows.map(r => `<tr><th>${r[0]}</th>${r.slice(1).map(v => `<td>${f(v)}</td>`).join("")}</tr>`).join("") + `</table>`;
+  // in this game, the average payoff of everyone in a round = 10 + their average contribution
+  const rounds = ROUND_H.map((c,k) => [k+1, c, 10+c, ROUND_AI[k], 10+ROUND_AI[k]]);
+  return `<p><b>Overall game: Human vs AI agents</b></p>
+    <p>Humans contributed more than AI agents: an average of <b>2.39</b> tokens against <b>0.96</b> (out of 10). Humans also earned more: an average payoff of <b>12.39</b> tokens per round against <b>10.96</b>.</p>
+    <h4>By round (averages)</h4>${table("Round", rounds)}
+    <p class="small">30 students, 300 simulated AI agents (not real people). Small sample: patterns, not proof.</p>`;
+}
+function showResults(){
+  if(!canSeeResults()){ addMsg("bot","The study results can be seen after you press Submit on your own answers."); return; }
+  const m = addMsg("bot","");
+  m.classList.add("wide"); m.innerHTML = resultsHTML();      // fixed text only, never anything a user typed
+  chat.log.scrollTop = m.offsetTop - chat.log.offsetTop - 8;
+}
 async function ask(text){
   addMsg("me", text);
+  if(RESULTS_CHAT && /^\s*(show )?(me )?(the )?study results?( tables?)?\s*[?.!]*$/i.test(text)){ showResults(); return; }
+  const ra = RESULTS_CHAT ? resultAnswer(text) : null;
+  if(ra){
+    const a = canSeeResults() ? ra : "The overall study results can be discussed after you press Submit on your own answers, so that they do not influence what you answer.";
+    botSay(a); remember(text, a); return;
+  }
   if(/explain|this question|what does this (mean|ask)|don.?t understand|confus|unclear|what do i (do|choose)/i.test(text)){ const a = explainCurrent(); botSay(a); remember(text, a); return; }
   if(RESULTS_CHAT && RESULTS_RE.test(text) && !/\bmy\b/i.test(text)){        // a question about the study results
     if(!canSeeResults()){ const a = "The overall study results can be discussed after you press Submit on your own answers, so that they do not influence what you answer."; botSay(a); remember(text, a); return; }
@@ -371,12 +497,7 @@ async function ask(text){
   if(RESULTS_CHAT){
     const rb = document.createElement("button");
     rb.type = "button"; rb.className = "hot"; rb.textContent = "Study results";
-    rb.onclick = ()=>{
-      addMsg("me","Study results");
-      botSay(canSeeResults()
-        ? "You can ask me about the overall results, for example:\n• What was the average contribution of the students?\n• Does greed or fear change how much people put in?\n• How do the students compare with the AI agents?"
-        : "The overall study results can be discussed after you press Submit on your own answers, so that they do not influence what you answer.");
-    };
+    rb.onclick = ()=>{ addMsg("me","Study results"); showResults(); };
     chat.chips.appendChild(rb);
   }
   FAQ.forEach(f=>{
@@ -387,6 +508,7 @@ async function ask(text){
   });
 })();
 function openChat(open){
+  if(!open){ clearChat(); chat.greeted = false; }   // start fresh next time
   chat.panel.hidden = !open; chat.fab.setAttribute("aria-expanded", String(open));
   chat.fab.textContent = open ? "✕ Close" : "💬 Help";
   if(open){
